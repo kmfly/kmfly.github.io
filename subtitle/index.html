@@ -10,7 +10,7 @@ const PAGE   = "https://kmfly.github.io/subtitle/"
 </script>
 <title>PlexKM 실시간 자막 설치</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="한국어 음성이 나오는 영화나 드라마의 한국어 자막을 집의 NAS나 PC에서 만드는 PlexKM 자막 서버를 설치하는 방법.">
+<meta name="description" content="한국어 음성이 나오는 영화나 드라마의 한국어 자막을 집의 NAS나 PC에서 만드는 PlexKM 실시간 자막 서버를 설치하는 방법.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8820c'/%3E%3Cpath d='M7 17h18M10 23h12' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -74,7 +74,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 <main>
 <p class="name">PlexKM</p>
 <h1>실시간 자막 설치</h1>
-<p class="soft">한국어 음성이 나오는 영화나 드라마를 편하게 볼 수 있도록 한국어 자막을 만드는 자막 서버입니다. 설치할 곳을 고르세요. 무료이고, 둘 다 설치해도 됩니다.</p>
+<p class="soft">한국어 음성이 나오는 영화나 드라마를 편하게 볼 수 있도록 한국어 자막을 만드는 실시간 자막 서버입니다. 설치할 곳을 고르세요. 무료이고, 둘 다 설치해도 됩니다.</p>
 
 <fieldset class="pick" aria-label="어디에 설치할까요">
   <label><input type="radio" name="where" value="nas" checked>
@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 
 <div class="box note">
 <p><b>어떻게 동작하나요</b></p>
-<p class="soft">PlexKM이 설치된 안드로이드 기기에서 실시간 자막을 켜면, 자막 서버가 영상의 음성을 읽습니다. 서버에 설치된 음성 인식 모델(Whisper large-v3-turbo)이 음성을 글로 바꾸고, 만든 자막을 그 안드로이드 기기로 보냅니다.</p>
+<p class="soft">PlexKM이 설치된 안드로이드 기기에서 실시간 자막을 켜면, 실시간 자막 서버가 영상의 음성을 읽습니다. 서버에 설치된 음성 인식 모델(Whisper large-v3-turbo)이 음성을 글로 바꾸고, 만든 자막을 그 안드로이드 기기로 보냅니다.</p>
 <p class="soft">음성 인식은 집 안의 NAS나 PC에서만 동작하고, 음성을 외부 인터넷으로 보내지 않습니다.</p>
 </div>
 <div class="box note">
@@ -123,7 +123,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 <div class="term"><i>내아이디@NAS:~$</i> <b id="cmd2"></b><br><i>Password:</i></div>
 <p>비밀번호는 두 번 묻습니다. 두 번 다 <b>NAS 로그인 비밀번호</b>를 넣습니다. 치는 동안 화면에는 아무것도 보이지 않습니다. 처음 접속할 때 yes/no를 물으면 yes를 넣습니다.</p></li>
 <li><h3>“준비됐습니다”가 나오면 끝입니다</h3>
-<div class="term">필요한 것을 받습니다. 처음 한 번만, 몇 분 걸립니다.<br><b>준비됐습니다</b><br>PlexKM에서 [자막 서버 찾기]를 누르세요.</div>
+<div class="term">필요한 것을 받습니다. 처음 한 번만, 몇 분 걸립니다.<br><b>준비됐습니다</b><br>PlexKM에서 [실시간 자막 서버 찾기]를 누르세요.</div>
 <p>처음 한 번은 약 1GB를 받습니다. NAS를 다시 켜도 저절로 켜집니다.</p></li>
 </ol>
 <div class="box note"><p><b>설치되는 것과 위치</b></p>
@@ -151,13 +151,13 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 </ol>
 <div class="box note"><p><b>설치되는 것과 위치</b></p>
 <code class="cmd">C:\Users\내이름\AppData\Local\PlexKM\Subtitle</code>
-<p class="soft" style="margin-top:12px">파이썬, 라이브러리, 음성 인식 모델, 만든 자막이 모두 이 폴더에 들어갑니다. 그 밖에는 시작 메뉴와 자동 시작 바로 가기, 방화벽 허용만 더합니다. Windows 설정 › 앱에서 “PlexKM 자막 도우미”를 제거하면 만든 자막까지 모두 지워집니다.</p></div>
+<p class="soft" style="margin-top:12px">파이썬, 라이브러리, 음성 인식 모델, 만든 자막이 모두 이 폴더에 들어갑니다. 그 밖에는 시작 메뉴와 자동 시작 바로 가기, 방화벽 허용만 더합니다. Windows 설정 › 앱에서 “PlexKM 실시간 자막 서버”를 제거하면 만든 자막까지 모두 지워집니다.</p></div>
 </section>
 
 <section class="tv">
 <h2>마지막으로 PlexKM에서</h2>
 <ol>
-<li><h3>화면에 떠 있는 [자막&nbsp;서버&nbsp;찾기]를 누릅니다</h3><p>그 화면을 닫았으면 PlexKM설정 › 실시간&nbsp;자막 › 자막&nbsp;서버를 누르세요. 목록에서 방금 설치한 <span class="nas">NAS</span><span class="pc" hidden>PC의 이름</span>을 고릅니다.</p></li>
+<li><h3>화면에 떠 있는 [실시간&nbsp;자막&nbsp;서버&nbsp;찾기]를 누릅니다</h3><p>그 화면을 닫았으면 PlexKM설정 › 실시간&nbsp;자막 › 실시간&nbsp;자막&nbsp;서버를 누르세요. 목록에서 방금 설치한 <span class="nas">NAS</span><span class="pc" hidden>PC의 이름</span>을 고릅니다.</p></li>
 <li><h3>정한 비밀번호를 넣습니다</h3><p>NAS나 PC의 로그인 비밀번호가 아니라 설치할 때 정한 것입니다. 다음부터는 넣지 않아도 됩니다.</p></li>
 <li><h3>Gemini 키를 넣습니다</h3><p>이어서 나오는 QR을 휴대폰으로 찍어 키를 만들고 붙여 넣습니다. 더 정확한 자막을 위해 필요합니다(영상에 외국어 자막이 포함된 경우). 나중에 넣어도 됩니다.</p></li>
 <li><h3>영상을 보다가 자막 버튼을 누릅니다</h3><p>[실시간 자막으로 보기]를 누르고 하나를 고릅니다.</p>
@@ -168,7 +168,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 <section>
 <h2>안 될 때</h2>
 <div class="help" style="margin-top:18px">
-<div><h3>PlexKM이 자막 서버를 찾지 못합니다</h3><p><span class="nas">PlexKM이 설치된 기기와 NAS가 같은 공유기에 있어야 합니다. NAS의 방화벽을 켜 두었다면 집 안에서 오는 TCP 8951, UDP 8952를 허용하세요.</span><span class="pc" hidden>PlexKM이 설치된 기기와 PC가 같은 공유기에 있어야 합니다. PC의 주황 아이콘을 누르고 [PlexKM 연결 허용]을 누르세요.</span></p></div>
+<div><h3>PlexKM이 실시간 자막 서버를 찾지 못합니다</h3><p><span class="nas">PlexKM이 설치된 기기와 NAS가 같은 공유기에 있어야 합니다. NAS의 방화벽을 켜 두었다면 집 안에서 오는 TCP 8951, UDP 8952를 허용하세요.</span><span class="pc" hidden>PlexKM이 설치된 기기와 PC가 같은 공유기에 있어야 합니다. PC의 주황 아이콘을 누르고 [PlexKM 연결 허용]을 누르세요.</span></p></div>
 <div><h3>비밀번호가 다르다고 나옵니다</h3><p><span class="nas">NAS 로그인 비밀번호가 아니라 1번에서 정한 것입니다. 잊었으면 1번에서 새로 정해 명령을 다시 붙여 넣으세요. 만든 자막은 그대로 있고, 기기마다 새 비밀번호를 넣습니다.</span><span class="pc" hidden>화면 오른쪽 아래 주황 아이콘을 누르면 보입니다. 거기서 바꿀 수도 있습니다.</span></p></div>
 <div><h3>여러 번 틀렸다고 기다리라고 합니다</h3><p>1분에 5번까지 넣을 수 있습니다. 잠시 뒤 다시 넣어 주세요. 이미 연결한 기기는 그대로 됩니다.</p></div>
 <div class="nas"><h3>NAS에 접속되지 않습니다</h3><p>PC와 NAS가 같은 공유기에 있는지, 3번에서 SSH를 켰는지 확인하세요. NAS 주소는 제어판 › 네트워크에서 볼 수 있습니다. 포트를 22가 아닌 것으로 바꿨다면 <code>ssh -p 포트 내아이디@주소</code>로 접속합니다.</p></div>
@@ -182,7 +182,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 <div><h3>자막이 나오지 않습니다</h3><p>한국어로 말하는 영상만 됩니다. <span class="nas">Container Manager › 컨테이너에서 plexkm-subtitle이 켜져 있는지도 확인하세요.</span><span class="pc" hidden>PC가 잠들어 있으면 깨워 주세요.</span></p></div>
 <div><h3>보다가 서버가 꺼지면</h3><p>PlexKM에 꺼졌다고 나오고, 다시 켜지면 연결됐다고 나오며 자막이 이어집니다. NAS와 PC를 둘 다 연결해 두었다면 켜져 있는 쪽이 이어받습니다.</p></div>
 <div><h3>새 버전으로 바꾸고 싶습니다</h3><p><span class="nas">Container Manager › 컨테이너 › plexkm-subtitle을 다시 시작하세요. 켤 때마다 새 버전을 저절로 받습니다.</span><span class="pc" hidden>저절로 바뀌지 않습니다. 이 페이지에서 설치 파일을 다시 받아 실행하고 [업데이트]를 누르세요. 비밀번호와 연결한 기기는 그대로입니다.</span></p></div>
-<div><h3>지우고 싶습니다</h3><p><span class="nas">Container Manager › 컨테이너에서 plexkm-subtitle을 중지하고 삭제합니다. 볼륨의 plexkm-subtitle_data도 지우면 1GB 넘는 자리가 돌아옵니다. 만든 자막도 함께 지워집니다.</span><span class="pc" hidden>Windows 설정 › 앱에서 “PlexKM 자막 도우미”를 제거합니다.</span></p></div>
+<div><h3>지우고 싶습니다</h3><p><span class="nas">Container Manager › 컨테이너에서 plexkm-subtitle을 중지하고 삭제합니다. 볼륨의 plexkm-subtitle_data도 지우면 1GB 넘는 자리가 돌아옵니다. 만든 자막도 함께 지워집니다.</span><span class="pc" hidden>Windows 설정 › 앱에서 “PlexKM 실시간 자막 서버”를 제거합니다.</span></p></div>
 </div>
 </section>
 <footer>영상의 소리는 집 안의 NAS나 PC에서만 다루고 밖으로 보내지 않습니다.<br>본인이 정당하게 가진 영상을 개인적으로 볼 때만 쓰세요. 만든 자막을 올리거나 나누지 마세요.</footer>

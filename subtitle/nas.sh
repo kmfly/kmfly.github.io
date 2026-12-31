@@ -96,9 +96,9 @@ main() {
   docker rename "$NAME-new" "$NAME" >/dev/null 2>&1 </dev/null || stop "컨테이너 이름을 바꾸지 못했습니다. 같은 명령을 다시 붙여 넣으세요."
   why=$(docker start "$NAME" 2>&1 >/dev/null </dev/null) || stop "컨테이너를 켜지 못했습니다:" "$why"
 
-  trap 'say "" "설치는 NAS에서 계속됩니다. 몇 분 뒤 PlexKM에서 [자막 서버 찾기]를 누르세요."; exit 0' INT TERM HUP
+  trap 'say "" "설치는 NAS에서 계속됩니다. 몇 분 뒤 PlexKM에서 [실시간 자막 서버 찾기]를 누르세요."; exit 0' INT TERM HUP
   wait_ready
-  say "" "준비됐습니다" "PlexKM에서 [자막 서버 찾기]를 누르세요." "PlexKM에서 넣을 비밀번호: $PW"
+  say "" "준비됐습니다" "PlexKM에서 [실시간 자막 서버 찾기]를 누르세요." "PlexKM에서 넣을 비밀번호: $PW"
   if [ -n "$was" ] && [ "$was" != "$PW" ]; then say "비밀번호가 바뀌었습니다. 전에 연결한 기기에서도 다시 넣어 주세요."; fi
   say "공유기에서 포트를 열지 마세요. 집 안에서만 쓰는 기능입니다."
 }
@@ -110,11 +110,11 @@ wait_ready() {
     log=$(docker logs "$NAME" 2>&1 </dev/null)
     case "$log" in *"준비됐습니다"*) return 0 ;; esac
     case "$log" in *"64비트가 아니라서"*) docker stop "$NAME" >/dev/null 2>&1 </dev/null; stop "이 NAS는 64비트가 아니라서 쓸 수 없습니다. 윈도우 PC에 설치해 주세요." ;; esac
-    case "$log" in *"포트 "*" 을 쓸 수 없습니다"*) docker stop "$NAME" >/dev/null 2>&1 </dev/null; stop "다른 프로그램이 8951 포트를 쓰고 있습니다. 전에 다른 이름으로 설치한 자막 서버가 있으면 끄고 다시 하세요." ;; esac
+    case "$log" in *"포트 "*" 을 쓸 수 없습니다"*) docker stop "$NAME" >/dev/null 2>&1 </dev/null; stop "다른 프로그램이 8951 포트를 쓰고 있습니다. 전에 다른 이름으로 설치한 실시간 자막 서버가 있으면 끄고 다시 하세요." ;; esac
     again=$(look '{{.RestartCount}}')
     if [ "${again:-0}" -ge 3 ] 2>/dev/null; then
       docker stop "$NAME" >/dev/null 2>&1 </dev/null
-      stop "자막 서버가 자꾸 꺼집니다. 마지막에 남긴 말:" "$(printf '%s\n' "$log" | tail -n 5)"
+      stop "실시간 자막 서버가 자꾸 꺼집니다. 마지막에 남긴 말:" "$(printf '%s\n' "$log" | tail -n 5)"
     fi
     case "$log" in
       *"인식 모델을 준비합니다"*) now=model ;;
@@ -130,7 +130,7 @@ wait_ready() {
     gone=$(( ($(date +%s) - began) / 60 ))
     if [ "$gone" -gt "$shown" ]; then shown=$gone; say "준비하고 있습니다 (${gone}분째)"; fi
     if [ "$gone" -ge "${LIMIT_MIN:-40}" ]; then
-      say "" "아직 받고 있습니다. 이 창을 닫아도 NAS에서 계속됩니다." "나중에 PlexKM에서 [자막 서버 찾기]를 누르세요."
+      say "" "아직 받고 있습니다. 이 창을 닫아도 NAS에서 계속됩니다." "나중에 PlexKM에서 [실시간 자막 서버 찾기]를 누르세요."
       exit 0
     fi
     sleep "${STEP_S:-3}"
