@@ -45,6 +45,41 @@ EOF_IN
 # 전에 만든 컨테이너의 값 하나. 컨테이너가 없으면 빈 글자
 look() { docker inspect -f "$1" "$NAME" 2>/dev/null </dev/null; }
 
+# 시놀로지면 Container Manager(예전 이름 Docker)를 대신 설치하고 켠다. 이미 되면 아무것도 하지 않는다. 안 되면 아래에서 할 일을 알려 준다
+ready_docker() {
+  PATH=$PATH:/usr/syno/bin; export PATH
+  command -v synopkg >/dev/null 2>&1 || return 0
+  for pkg in ContainerManager Docker; do
+    [ -d "${PKGS:-/var/packages}/$pkg" ] || continue
+    docker info >/dev/null 2>&1 </dev/null && return 0
+    say "Container Manager 를 켭니다."
+    synopkg start "$pkg" >/dev/null 2>&1 </dev/null
+    up && return 0
+  done
+  command -v docker >/dev/null 2>&1 && return 0
+  say "Container Manager 를 설치합니다. 몇 분 걸립니다."
+  for pkg in ContainerManager Docker; do
+    synopkg install_from_server "$pkg" >/dev/null 2>&1 </dev/null
+    [ -d "${PKGS:-/var/packages}/$pkg" ] || continue
+    synopkg start "$pkg" >/dev/null 2>&1 </dev/null
+    up && return 0
+  done
+  return 0
+}
+
+# Docker 가 답할 때까지 1분쯤 기다린다
+up() {
+  i=0
+  while [ $i -lt 20 ]; do
+    docker info >/dev/null 2>&1 </dev/null && return 0
+    i=$((i + 1)); sleep "${STEP_S:-3}"
+  done
+  return 1
+}
+
+# 이 Docker 에서 스레드가 만들어지나
+threads() { docker run --rm $SEC "$IMAGE" python -c 'import threading; t = threading.Thread(target=int); t.start(); t.join()' >/dev/null 2>&1 </dev/null; }
+
 main() {
   LC_ALL=C; export LC_ALL
   PATH=$PATH:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/packages/ContainerManager/target/usr/bin:/var/packages/Docker/target/usr/bin; export PATH
@@ -60,6 +95,7 @@ main() {
     x86_64|aarch64) ;;
     *) stop "이 NAS는 64비트가 아니라서 쓸 수 없습니다. 윈도우 PC에 설치해 주세요." ;;
   esac
+  ready_docker
   command -v docker >/dev/null 2>&1 || stop "Container Manager 가 없습니다." "NAS의 패키지 센터에서 Container Manager(예전 이름 Docker)를 설치한 뒤 같은 명령을 다시 붙여 넣으세요."
   docker info >/dev/null 2>&1 </dev/null || stop "Container Manager 가 꺼져 있습니다." "NAS의 패키지 센터에서 Container Manager 를 [실행]한 뒤 같은 명령을 다시 붙여 넣으세요."
 
@@ -82,8 +118,14 @@ main() {
   if ! docker pull "$IMAGE" >/dev/null 2>&1 </dev/null && ! docker image inspect "$IMAGE" >/dev/null 2>&1 </dev/null; then
     stop "인터넷에서 받지 못했습니다. NAS가 인터넷에 연결되어 있는지 보고, 잠시 뒤 같은 명령을 다시 붙여 넣으세요."
   fi
+  # 예전 Docker(20.10.9 까지)는 새 이미지가 스레드를 만드는 것을 막는다. 그때만 이 컨테이너 하나의 막는 규칙을 끈다
+  SEC=""
+  if ! threads; then
+    SEC="--security-opt seccomp=unconfined"
+    threads || stop "이 NAS의 Docker 가 너무 오래되어 실시간 자막 서버를 켤 수 없습니다." "패키지 센터에서 Docker 를 업데이트한 뒤 같은 명령을 다시 붙여 넣거나, 윈도우 PC에 설치해 주세요."
+  fi
   docker rm -f "$NAME-new" >/dev/null 2>&1 </dev/null
-  why=$(docker create --name "$NAME-new" --restart unless-stopped --network host --cpu-shares 128 --memory 3g \
+  why=$(docker create --name "$NAME-new" --restart unless-stopped --network host --cpu-shares 128 --memory 3g $SEC \
     -e "PLEXKM_PASSWORD=$PW" -e "PLEXKM_FROM=$FROM" -e HF_HUB_DISABLE_TELEMETRY=1 -e PYTHONUNBUFFERED=1 -e PYTHONDONTWRITEBYTECODE=1 \
     -v "$from:/work" "$IMAGE" bash -c "$(inside)" 2>&1 >/dev/null </dev/null) || {
     docker rm -f "$NAME-new" >/dev/null 2>&1 </dev/null

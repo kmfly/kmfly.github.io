@@ -104,27 +104,34 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 <p class="soft">시놀로지 기준입니다. 인텔·AMD 64비트 CPU, 비어 있는 메모리 2GB, 빈자리 3GB가 필요합니다. 제어판 › 정보 센터와 리소스 모니터에서 볼 수 있습니다.</p>
 <p class="soft">2013년에 나온 2코어 CPU(i3-4130T)에서도 됩니다. 이렇게 느린 NAS는 첫 자막까지 40초쯤, 다른 자리로 옮기면 1분쯤 걸립니다. ARM CPU는 아직 확인하지 못했습니다.</p>
 <ol>
-<li><h3>비밀번호를 정하고 명령을 복사합니다</h3>
-<div class="topc" hidden><p><b>PC</b>의 인터넷 창에 아래 주소를 치고, 명령을 복사하세요.</p><div class="addr">kmfly.github.io/subtitle</div><p class="soft near" hidden>PC가 PlexKM이 설치된 기기와 같은 공유기에 연결되어 있어야 합니다.</p><p class="soft">들어가면 이 자리에 비밀번호 칸과 복사 버튼이 있습니다. 주소를 치기 번거로우면 카카오톡 [나에게 보내기]로 보낸 뒤, PC의 카카오톡에서 그 주소를 누르세요.</p><div class="row"><button class="share" type="button">카카오톡·메일로 주소 보내기</button></div><p class="say" role="status"></p></div>
+<li><h3>실시간 자막 서버의 비밀번호를 정합니다</h3>
+<div class="topc" hidden><p><b>PC</b>의 인터넷 창에 아래 주소를 치고, 거기서 이어서 하세요.</p><div class="addr">kmfly.github.io/subtitle</div><p class="soft near" hidden>PC가 PlexKM이 설치된 기기와 같은 공유기에 연결되어 있어야 합니다.</p><p class="soft">들어가면 이 자리에 비밀번호 칸과 복사 버튼이 있습니다. 주소를 치기 번거로우면 카카오톡 [나에게 보내기]로 보낸 뒤, PC의 카카오톡에서 그 주소를 누르세요.</p><div class="row"><button class="share" type="button">카카오톡·메일로 주소 보내기</button></div><p class="say" role="status"></p></div>
 <div class="here"><p>NAS 로그인 비밀번호가 아니라 여기서 새로 정하는 것입니다. PlexKM에서 한 번 넣습니다.</p>
 <div class="box">
   <div class="one"><label for="pw">비밀번호 (영어나 숫자 4자 이상)<input id="pw" maxlength="32" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+  <p class="say" id="say" role="status"></p>
+  <p class="soft" style="margin:0">미리 넣어 둔 숫자를 그대로 써도 되고, 바꿔도 됩니다. 3번의 명령에 저절로 들어갑니다.</p>
+</div></div></li>
+<li><h3>SSH를 켭니다</h3><p>NAS의 제어판 › <b>터미널 및 SNMP</b>에서 <b>SSH 서비스 활성화</b>를 켜고 [적용]을 누릅니다. 설치가 끝나면 다시 꺼도 됩니다.</p></li>
+<li><h3>명령 한 줄을 붙여 넣습니다</h3>
+<p>NAS의 아이디와 주소를 넣으면 명령이 만들어집니다.</p>
+<div class="box">
+  <div class="one"><label for="who">NAS 관리자 아이디<input id="who" maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+  <div class="one"><label for="host">NAS 주소<input id="host" maxlength="64" placeholder="192.168." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+  <details><summary>NAS 주소를 모르면 여기를 누르세요</summary>
+  <p>아래 단추를 누르면 시놀로지의 찾기 페이지가 열리고, 같은 공유기에 있는 NAS를 찾아 줍니다. 찾은 NAS의 <b>IP 주소</b>에 나온 숫자를 위 칸에 넣으세요.</p>
+  <p><a class="btn" href="https://find.synology.com" target="_blank" rel="noopener noreferrer">내 NAS 찾기</a></p>
+  <p class="soft">찾지 못하면 NAS 화면의 제어판 › 네트워크 › 네트워크 인터페이스에서 볼 수 있습니다. 192.168.0.10처럼 숫자 네 묶음입니다.</p></details>
   <code class="cmd" id="cmd"></code>
   <div class="row"><button id="copy" type="button">명령 복사</button></div>
-  <p class="say" id="say" role="status"></p>
-  <p class="soft" style="margin:0"><b>직접 치는 글이 아닙니다.</b> [명령 복사]를 누르고 4번에서 붙여 넣습니다.</p>
-</div></div></li>
-<li><h3>Container Manager를 설치합니다</h3><p>NAS의 <b>패키지 센터</b>에서 <b>Container Manager</b>를 찾아 [설치]를 누릅니다. 이미 있으면 넘어가세요. 예전 NAS에서는 이름이 Docker입니다.</p></li>
-<li><h3>SSH를 켭니다</h3><p>NAS의 제어판 › <b>터미널 및 SNMP</b>에서 <b>SSH 서비스 활성화</b>를 켜고 [적용]을 누릅니다. 설치가 끝나면 다시 꺼도 됩니다.</p></li>
-<li><h3>NAS에 접속해 명령을 붙여 넣습니다</h3>
-<p>PC의 시작 메뉴에서 <b>명령 프롬프트</b>를 찾아 엽니다. 먼저 아래처럼 NAS에 접속합니다. <b>내아이디</b>와 <b>192.168.0.10</b> 자리에는 본인 NAS의 관리자 아이디와 주소를 넣습니다.</p>
-<div class="term"><i>C:\&gt;</i> ssh 내아이디@192.168.0.10<br><i>내아이디의 비밀번호:</i></div>
-<p>접속되면 1번에서 복사한 명령을 붙여 넣고 Enter를 누릅니다. 창 안에서 <b>마우스 오른쪽 버튼</b>을 누르면 붙습니다.</p>
-<div class="term"><i>내아이디@NAS:~$</i> <b id="cmd2"></b><br><i>Password:</i></div>
+  <p class="say" id="saycmd" role="status"></p>
+</div>
+<p style="margin-top:14px">PC의 시작 메뉴에서 <b>명령 프롬프트</b>를 찾아 엽니다. 창 안에서 <b>마우스 오른쪽 버튼</b>을 누르면 명령이 붙습니다. Enter를 누르세요.</p>
 <p>비밀번호는 두 번 묻습니다. 두 번 다 <b>NAS 로그인 비밀번호</b>를 넣습니다. 치는 동안 화면에는 아무것도 보이지 않습니다. 처음 접속할 때 yes/no를 물으면 yes를 넣습니다.</p></li>
 <li><h3>“준비됐습니다”가 나오면 끝입니다</h3>
 <div class="term">필요한 것을 받습니다. 처음 한 번만, 몇 분 걸립니다.<br><b>준비됐습니다</b><br>PlexKM에서 [실시간 자막 서버 찾기]를 누르세요.</div>
-<p>처음 한 번은 약 1GB를 받습니다. NAS를 다시 켜도 저절로 켜집니다.</p></li>
+<p>처음 한 번은 약 1GB를 받습니다. NAS를 다시 켜도 저절로 켜집니다.</p>
+<p class="soft">Container Manager(예전 NAS에서는 Docker)가 없으면 함께 설치합니다. 패키지 센터에서 이것을 쓸 수 없는 NAS에는 설치할 수 없으니 PC에 설치해 주세요.</p></li>
 </ol>
 <div class="box note"><p><b>설치되는 것과 위치</b></p>
 <p class="soft">Container Manager 안에 <b>plexkm-subtitle</b>이라는 컨테이너 하나만 만듭니다. 라이브러리와 음성 인식 모델, 만든 자막은 <b>plexkm-subtitle_data</b> 볼륨에 들어갑니다. NAS의 공유 폴더, 설정, 다른 컨테이너는 건드리지 않습니다.</p></div>
@@ -171,10 +178,10 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:0.9375rem;col
 <div><h3>PlexKM이 실시간 자막 서버를 찾지 못합니다</h3><p><span class="nas">PlexKM이 설치된 기기와 NAS가 같은 공유기에 있어야 합니다. NAS의 방화벽을 켜 두었다면 집 안에서 오는 TCP 8951, UDP 8952를 허용하세요.</span><span class="pc" hidden>PlexKM이 설치된 기기와 PC가 같은 공유기에 있어야 합니다. PC의 주황 아이콘을 누르고 [PlexKM 연결 허용]을 누르세요.</span></p></div>
 <div><h3>비밀번호가 다르다고 나옵니다</h3><p><span class="nas">NAS 로그인 비밀번호가 아니라 1번에서 정한 것입니다. 잊었으면 1번에서 새로 정해 명령을 다시 붙여 넣으세요. 만든 자막은 그대로 있고, 기기마다 새 비밀번호를 넣습니다.</span><span class="pc" hidden>화면 오른쪽 아래 주황 아이콘을 누르면 보입니다. 거기서 바꿀 수도 있습니다.</span></p></div>
 <div><h3>여러 번 틀렸다고 기다리라고 합니다</h3><p>1분에 5번까지 넣을 수 있습니다. 잠시 뒤 다시 넣어 주세요. 이미 연결한 기기는 그대로 됩니다.</p></div>
-<div class="nas"><h3>NAS에 접속되지 않습니다</h3><p>PC와 NAS가 같은 공유기에 있는지, 3번에서 SSH를 켰는지 확인하세요. NAS 주소는 제어판 › 네트워크에서 볼 수 있습니다. 포트를 22가 아닌 것으로 바꿨다면 <code>ssh -p 포트 내아이디@주소</code>로 접속합니다.</p></div>
+<div class="nas"><h3>NAS에 접속되지 않습니다</h3><p>PC와 NAS가 같은 공유기에 있는지, 2번에서 SSH를 켰는지 확인하세요. SSH 포트를 22가 아닌 것으로 바꿨다면, 복사한 명령에서 <code>ssh -t</code> 뒤에 <code>-p 포트번호</code>를 넣으세요.</p></div>
 <div class="nas"><h3>비밀번호를 넣어도 아무것도 안 보입니다</h3><p>원래 그렇습니다. 끝까지 치고 Enter를 누르세요.</p></div>
 <div class="nas"><h3>“Permission denied”나 “not in the sudoers”가 나옵니다</h3><p>NAS의 관리자 아이디로 접속해야 합니다. 비밀번호는 NAS 로그인 비밀번호입니다.</p></div>
-<div class="nas"><h3>“Container Manager 가 없습니다”가 나옵니다</h3><p>2번을 하고 같은 명령을 다시 붙여 넣으세요.</p></div>
+<div class="nas"><h3>“Container Manager 가 없습니다”가 나옵니다</h3><p>저절로 설치하지 못한 것입니다. NAS의 패키지 센터에서 Container Manager(예전 이름 Docker)를 설치하고 같은 명령을 다시 붙여 넣으세요. 패키지 센터에 없으면 이 NAS에서는 쓸 수 없습니다.</p></div>
 <div class="nas"><h3>받다가 창을 닫았습니다</h3><p>“필요한 것을 받습니다”가 나온 뒤라면 NAS에서 계속 받습니다. 몇 분 뒤 PlexKM에서 찾아보세요. 그 전이라면 명령을 다시 붙여 넣으세요.</p></div>
 <div class="nas"><h3>“64비트가 아니라서”가 나옵니다</h3><p>이 NAS에서는 쓸 수 없습니다. PC에 설치해 주세요.</p></div>
 <div class="pc" hidden><h3>“스마트 앱 컨트롤”이 막았다고 나옵니다</h3><p>이 PC에서는 쓸 수 없습니다. NAS나 다른 PC에 설치해 주세요.</p></div>
@@ -228,21 +235,25 @@ all(".share").forEach(b => b.addEventListener("click", async () => {
   tell(out, ok ? "링크를 복사했습니다. 카카오톡이나 메일에 붙여 넣어 보내세요." : "링크를 복사하지 못했습니다. 브라우저의 공유 버튼으로 보내세요.", !ok)
 }))
 
-// NAS 명령. 비밀번호는 이 화면 안에서만 쓰고 어디로도 보내지 않는다
-const pw = $("#pw"), say = $("#say")
+// NAS 명령. 비밀번호, 아이디, 주소는 이 화면 안에서만 쓰고 어디로도 보내지 않는다. 명령에 다른 것이 섞이지 않게 쓸 수 있는 글자만 받는다
+const pw = $("#pw"), say = $("#say"), who = $("#who"), host = $("#host")
 const fresh = () => { let s = ""; while (s.length < 4) { const n = crypto.getRandomValues(new Uint8Array(1))[0]; if (n < 250) s += n % 10 } return s }
 pw.value = fresh()
 const good = () => /^[a-z0-9]{4,32}$/i.test(pw.value.trim())
-const line = () => `curl -fsSL ${NAS} | sudo PW=${pw.value.trim()} sh`
+const sure = () => /^[\p{L}\p{N}_][\p{L}\p{N}._-]*$/u.test(who.value.trim()) && /^[a-z0-9][a-z0-9.-]*$/i.test(host.value.trim())
+const line = () => `ssh -t ${who.value.trim()}@${host.value.trim()} "curl -fsSL ${NAS} | sudo PW=${pw.value.trim()} sh"`
 const draw = () => {
-  $("#copy").disabled = !good()
+  const full = who.value.trim() && host.value.trim(), ok = good() && sure()
+  $("#copy").disabled = !ok
   tell(say, good() ? "" : "비밀번호는 영어나 숫자로 4자 이상입니다.", true)
-  $("#cmd").textContent = $("#cmd2").textContent = good() ? line() : "비밀번호를 정하면 여기에 나옵니다"
+  tell($("#saycmd"), full && !sure() ? "아이디나 주소에 쓸 수 없는 글자가 있습니다. 주소는 숫자와 점만 넣으세요." : "", true)
+  $("#cmd").textContent = ok ? line() : good() ? "아이디와 주소를 넣으면 여기에 나옵니다" : "1번에서 비밀번호를 정하면 여기에 나옵니다"
 }
-pw.addEventListener("input", draw); draw()
+for (const e of [pw, who, host]) e.addEventListener("input", draw)
+draw()
 $("#copy").addEventListener("click", async () => {
   const ok = await put(line())
-  tell(say, ok ? "복사했습니다. 4번에서 붙여 넣으세요." : "복사하지 못했습니다. 위의 글을 마우스로 골라 복사하세요.", !ok)
+  tell($("#saycmd"), ok ? "복사했습니다. 명령 프롬프트 창에 붙여 넣으세요." : "복사하지 못했습니다. 위의 글을 마우스로 골라 복사하세요.", !ok)
 })
 
 // 설치 파일. 받는 곳이 .bat 을 글로 보여 주므로 여기서 받아 파일로 저장한다
