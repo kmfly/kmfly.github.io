@@ -96,10 +96,10 @@ main() {
   docker rename "$NAME-new" "$NAME" >/dev/null 2>&1 </dev/null || stop "컨테이너 이름을 바꾸지 못했습니다. 같은 명령을 다시 붙여 넣으세요."
   why=$(docker start "$NAME" 2>&1 >/dev/null </dev/null) || stop "컨테이너를 켜지 못했습니다:" "$why"
 
-  trap 'say "" "설치는 NAS에서 계속됩니다. 몇 분 뒤 TV에서 [자막 서버 찾기]를 누르세요."; exit 0' INT TERM HUP
+  trap 'say "" "설치는 NAS에서 계속됩니다. 몇 분 뒤 PlexKM에서 [자막 서버 찾기]를 누르세요."; exit 0' INT TERM HUP
   wait_ready
-  say "" "준비됐습니다" "TV의 PlexKM에서 [자막 서버 찾기]를 누르세요." "TV에서 넣을 비밀번호: $PW"
-  if [ -n "$was" ] && [ "$was" != "$PW" ]; then say "비밀번호가 바뀌었습니다. 전에 연결한 TV에서도 다시 넣어 주세요."; fi
+  say "" "준비됐습니다" "PlexKM에서 [자막 서버 찾기]를 누르세요." "PlexKM에서 넣을 비밀번호: $PW"
+  if [ -n "$was" ] && [ "$was" != "$PW" ]; then say "비밀번호가 바뀌었습니다. 전에 연결한 기기에서도 다시 넣어 주세요."; fi
   say "공유기에서 포트를 열지 마세요. 집 안에서만 쓰는 기능입니다."
 }
 
@@ -130,7 +130,7 @@ wait_ready() {
     gone=$(( ($(date +%s) - began) / 60 ))
     if [ "$gone" -gt "$shown" ]; then shown=$gone; say "준비하고 있습니다 (${gone}분째)"; fi
     if [ "$gone" -ge "${LIMIT_MIN:-40}" ]; then
-      say "" "아직 받고 있습니다. 이 창을 닫아도 NAS에서 계속됩니다." "나중에 TV에서 [자막 서버 찾기]를 누르세요."
+      say "" "아직 받고 있습니다. 이 창을 닫아도 NAS에서 계속됩니다." "나중에 PlexKM에서 [자막 서버 찾기]를 누르세요."
       exit 0
     fi
     sleep "${STEP_S:-3}"
