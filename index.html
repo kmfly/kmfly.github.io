@@ -10,15 +10,15 @@ p,li{color:#cfcfcf}a{color:#3ea6ff}
 .foot{margin-top:48px;color:#888;font-size:14px}
 </style></head><body><main>
 <h1>CineKM YouTube</h1>
-<p>CineKM YouTube is a personal add-on for the Kodi media center (CineKM skin) running on an NVIDIA Shield TV.
-It shows YouTube videos, search results and the user's own subscriptions in a TV-friendly layout and hands playback to the official YouTube app.</p>
-<p>CineKM YouTube는 NVIDIA Shield TV의 Kodi(CineKM 스킨)에서 동작하는 개인용 애드온입니다. 유튜브 영상, 검색 결과, 사용자 본인의 구독 채널을 TV 화면에 맞게 보여 주고, 재생은 공식 YouTube 앱으로 넘깁니다.</p>
+<p>CineKM YouTube is a personal add-on for the Kodi media center (CineKM skin).
+It shows YouTube videos, search results and the user's own subscriptions in a TV-friendly layout, and plays videos in Kodi.</p>
+<p>CineKM YouTube는 Kodi(CineKM 스킨)에서 동작하는 개인용 애드온입니다. 유튜브 영상, 검색 결과, 사용자 본인의 구독 채널을 TV 화면에 맞게 보여 주고, 영상은 Kodi에서 재생합니다.</p>
 <h2>Google account access / 구글 계정 사용</h2>
 <ul>
-<li>Sign-in uses Google's OAuth device flow (google.com/device) with the read-only scope <code>youtube.readonly</code>.</li>
-<li>It reads only the signed-in user's subscription list and channel name/avatar, to show them inside CineKM on the user's own TV.</li>
-<li>It never posts, comments, subscribes, unsubscribes or changes anything in the account.</li>
-<li>읽기 전용 권한으로 본인의 구독 목록과 채널 이름만 읽어 본인 TV에 표시합니다. 계정에 어떤 변경도 하지 않습니다.</li>
+<li>Sign-in uses Google's OAuth device flow (google.com/device) with the scope <code>https://www.googleapis.com/auth/youtube</code>.</li>
+<li>It reads the signed-in user's subscription list and channel name/avatar, to show them inside CineKM on the user's own device.</li>
+<li>It changes the account only when the user presses the button for it: subscribe, unsubscribe, like, dislike, or undo a rating. It never posts videos or comments.</li>
+<li>본인의 구독 목록과 채널 이름·사진을 읽어 본인 기기에 표시합니다. 구독, 구독 해지, 좋아요, 싫어요, 평가 취소는 사용자가 버튼을 눌렀을 때만 계정에 적용합니다. 영상이나 댓글은 올리지 않습니다.</li>
 </ul>
 <p><a href="privacy.html">Privacy Policy / 개인정보처리방침</a></p>
 <p class="foot">Contact: symoon1019@gmail.com</p>
