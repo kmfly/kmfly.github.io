@@ -1,5 +1,5 @@
 #!/bin/sh
-# PlexKM 실시간 자막 서버를 NAS 에 설치합니다. 다시 실행하면 새로 바꿉니다. 받아 둔 것과 만든 자막은 그대로 둡니다.
+# CineKM 실시간 자막 서버를 NAS 에 설치합니다. 다시 실행하면 새로 바꿉니다. 받아 둔 것과 만든 자막은 그대로 둡니다.
 #   curl -fsSL https://kmfly.github.io/subtitle/nas.sh | sudo PW=비밀번호 sh
 # 비밀번호는 여기서 새로 정하는 것입니다 (영어나 숫자 4~32자). 이 NAS 의 컨테이너에만 적고 밖으로 보내지 않습니다.
 # 하는 일은 plexkm-subtitle 이라는 컨테이너 하나를 만드는 것뿐입니다. 다른 컨테이너와 NAS 설정은 건드리지 않습니다.
@@ -83,7 +83,7 @@ threads() { docker run --rm $SEC "$IMAGE" python -c 'import threading; t = threa
 main() {
   LC_ALL=C; export LC_ALL
   PATH=$PATH:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/packages/ContainerManager/target/usr/bin:/var/packages/Docker/target/usr/bin; export PATH
-  say "PlexKM 실시간 자막 서버를 설치합니다."
+  say "CineKM 실시간 자막 서버를 설치합니다."
 
   [ "$(id -u)" = 0 ] || stop "관리자 권한이 필요합니다. 명령에서 sudo 가 빠졌습니다." "$AGAIN"
   case "${PW:-}" in
@@ -138,9 +138,9 @@ main() {
   docker rename "$NAME-new" "$NAME" >/dev/null 2>&1 </dev/null || stop "컨테이너 이름을 바꾸지 못했습니다. 같은 명령을 다시 붙여 넣으세요."
   why=$(docker start "$NAME" 2>&1 >/dev/null </dev/null) || stop "컨테이너를 켜지 못했습니다:" "$why"
 
-  trap 'say "" "설치는 NAS에서 계속됩니다. 몇 분 뒤 PlexKM에서 [실시간 자막 서버 찾기]를 누르세요."; exit 0' INT TERM HUP
+  trap 'say "" "설치는 NAS에서 계속됩니다. 몇 분 뒤 CineKM에서 [실시간 자막 서버 찾기]를 누르세요."; exit 0' INT TERM HUP
   wait_ready
-  say "" "준비됐습니다" "PlexKM에서 [실시간 자막 서버 찾기]를 누르세요." "PlexKM에서 넣을 비밀번호: $PW"
+  say "" "준비됐습니다" "CineKM에서 [실시간 자막 서버 찾기]를 누르세요." "CineKM에서 넣을 비밀번호: $PW"
   if [ -n "$was" ] && [ "$was" != "$PW" ]; then say "비밀번호가 바뀌었습니다. 전에 연결한 기기에서도 다시 넣어 주세요."; fi
   say "공유기에서 포트를 열지 마세요. 집 안에서만 쓰는 기능입니다."
 }
@@ -172,7 +172,7 @@ wait_ready() {
     gone=$(( ($(date +%s) - began) / 60 ))
     if [ "$gone" -gt "$shown" ]; then shown=$gone; say "준비하고 있습니다 (${gone}분째)"; fi
     if [ "$gone" -ge "${LIMIT_MIN:-40}" ]; then
-      say "" "아직 받고 있습니다. 이 창을 닫아도 NAS에서 계속됩니다." "나중에 PlexKM에서 [실시간 자막 서버 찾기]를 누르세요."
+      say "" "아직 받고 있습니다. 이 창을 닫아도 NAS에서 계속됩니다." "나중에 CineKM에서 [실시간 자막 서버 찾기]를 누르세요."
       exit 0
     fi
     sleep "${STEP_S:-3}"
